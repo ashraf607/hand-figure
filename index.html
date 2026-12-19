@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hand Figure</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #05060a;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+        color: #e8ecf5;
+      }
+      video,
+      canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      video {
+        object-fit: cover;
+        transform: scaleX(-1);
+        filter: brightness(0.48) saturate(0.85);
+      }
+      #scene {
+        will-change: filter;
+      }
+      #hud {
+        position: fixed;
+        left: 20px;
+        bottom: 18px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(8, 10, 18, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+        opacity: 0.92;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 1px 4px #000;
+      }
+      #hint {
+        position: fixed;
+        right: 20px;
+        bottom: 18px;
+        font-size: 12px;
+        letter-spacing: 0.01em;
+        opacity: 0.55;
+        text-shadow: 0 1px 6px #000;
+        pointer-events: none;
+      }
+      #status {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-size: 18px;
+        padding: 24px;
+        pointer-events: none;
+        text-shadow: 0 1px 12px #000;
+        transition: opacity 0.4s;
+      }
+    </style>
+  </head>
+  <body>
+    <video id="cam" autoplay playsinline muted></video>
+    <canvas id="skeleton"></canvas>
+    <canvas id="scene"></canvas>
+    <div id="status">Loading model and camera…</div>
+    <div id="hud"></div>
+    <div id="hint">0–5 fingers: shape · 2nd hand: pinch/open scale, flick spin, twist roll</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
